@@ -1,10 +1,14 @@
-// Prototype quiz logic, TVmaze search, and sample personality descriptions.
-// These descriptions are fictional and can be replaced with your own writing.
+// [AI-Asssisted: ChatGPT]
+// Quiz navigation, Bootstrap answer tiles, TVmaze search,
+// randomized profiles, and explanations.
 
 let selectedShow = null;
 let currentProfile = null;
+let currentQuestion = 0;
+let searchController = null;
 
-// Personality descriptions based on the show's genre.
+const questions = document.querySelectorAll("#quiz .question");
+
 const showDescriptions = {
     Comedy: [
         "You make awkward situations funny.",
@@ -32,7 +36,6 @@ const showDescriptions = {
     ]
 };
 
-// Personality descriptions based on color.
 const colorDescriptions = {
     Pink: [
         "Your ideal Friday is a themed movie night.",
@@ -60,7 +63,6 @@ const colorDescriptions = {
     ]
 };
 
-// Personality descriptions based on dessert.
 const dessertDescriptions = {
     Brownies: [
         "You bring snacks, even when nobody asks.",
@@ -88,7 +90,6 @@ const dessertDescriptions = {
     ]
 };
 
-// Personality descriptions based on board game.
 const gameDescriptions = {
     Monopoly: [
         "You say it is just a game until someone buys your property.",
@@ -120,7 +121,6 @@ const gameDescriptions = {
     ]
 };
 
-// Personality descriptions based on drink.
 const drinkDescriptions = {
     Coffee: [
         "You turn getting a drink into a necessary daily outing.",
@@ -152,7 +152,6 @@ const drinkDescriptions = {
     ]
 };
 
-// Personality descriptions based on sport.
 const sportDescriptions = {
     Lacrosse: [
         "You bring energy to the group and expect everyone to keep up.",
@@ -188,22 +187,16 @@ const sportDescriptions = {
     ]
 };
 
-// Pick one random sentence from a list.
+// A shorter way to find an element by ID.
+function getElement(id) {
+    return document.getElementById(id);
+}
+
 function randomItem(list) {
     let index = Math.floor(Math.random() * list.length);
     return list[index];
 }
 
-// Show one main section at a time.
-function showSection(sectionId) {
-    document.querySelector("#intro").hidden = true;
-    document.querySelector("#quiz").hidden = true;
-    document.querySelector("#results").hidden = true;
-
-    document.getElementById(sectionId).hidden = false;
-}
-
-// Choose one genre using a fixed priority order.
 function chooseGenre(genres) {
     let priority = ["Comedy", "Drama", "Romance", "Crime", "Fantasy"];
 
@@ -216,45 +209,216 @@ function chooseGenre(genres) {
     return "General";
 }
 
-// Add a paragraph to the comparison section.
-function addComparison(text) {
-    let paragraph = document.createElement("p");
-    paragraph.textContent = text;
-    document.querySelector("#comparisonText").append(paragraph);
+// Show the introduction, quiz, or results.
+function showSection(sectionId) {
+    getElement("intro").hidden = sectionId !== "intro";
+    getElement("quiz").hidden = sectionId !== "quiz";
+    getElement("results").hidden = sectionId !== "results";
+}
+
+// Move keyboard focus to a heading.
+function focusHeading(heading) {
+    heading.setAttribute("tabindex", "-1");
+    heading.focus();
+}
+
+// Display one question.
+function showQuestion(index, moveFocus) {
+    currentQuestion = index;
+
+    questions.forEach(function (question, questionIndex) {
+        question.hidden = questionIndex !== currentQuestion;
+    });
+
+    getElement("questionProgress").textContent =
+        "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+    getElement("backButton").hidden = currentQuestion === 0;
+
+    let isLastQuestion = currentQuestion === questions.length - 1;
+
+    getElement("nextButton").hidden = isLastQuestion;
+    getElement("profileButton").hidden = !isLastQuestion;
+    getElement("quizMessage").textContent = "";
+
+    if (moveFocus) {
+        focusHeading(getElement("questionHeading"));
+    }
+}
+
+// Create Bootstrap answer tiles from the existing dropdown options.
+// The dropdown retains the selected value for the profile logic.
+function createAnswerTiles(selectId) {
+    let select = getElement(selectId);
+    let label = document.querySelector('label[for="' + selectId + '"]');
+
+    let heading = document.createElement("h3");
+    heading.id = selectId + "Heading";
+    heading.className = label.className;
+    heading.textContent = label.textContent.trim();
+
+    label.replaceWith(heading);
+    select.setAttribute("aria-labelledby", heading.id);
+
+    let grid = document.createElement("div");
+    grid.className = "row g-3 answer-grid";
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-labelledby", heading.id);
+    grid.dataset.selectId = selectId;
+
+    Array.from(select.options).forEach(function (option) {
+        if (option.value === "") {
+            return;
+        }
+
+        let column = document.createElement("div");
+        column.className = "col-6 col-sm-4";
+
+        let button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn answer-tile w-100 h-100";
+        button.dataset.value = option.value;
+        button.setAttribute(
+            "aria-pressed",
+            String(select.value === option.value)
+        );
+
+        if (selectId === "color") {
+            button.classList.add("color-tile");
+            button.dataset.color = option.value;
+        }
+
+        let text = document.createElement("span");
+        text.className = "tile-label";
+        text.textContent = option.textContent;
+
+        let check = document.createElement("span");
+        check.className = "selection-check";
+        check.textContent = "✓";
+        check.setAttribute("aria-hidden", "true");
+
+        button.append(text, check);
+
+        button.addEventListener("click", function () {
+            select.value = option.value;
+
+            grid.querySelectorAll("button").forEach(function (otherButton) {
+                otherButton.setAttribute("aria-pressed", "false");
+            });
+
+            button.setAttribute("aria-pressed", "true");
+            getElement("quizMessage").textContent = "";
+        });
+
+        column.append(button);
+        grid.append(column);
+    });
+
+    select.after(grid);
+
+    // Validate these answers ourselves because the dropdown is hidden.
+    select.required = false;
+    select.hidden = true;
+}
+
+[
+    "color",
+    "dessert",
+    "boardGame",
+    "drink",
+    "sport"
+].forEach(createAnswerTiles);
+
+// Handle validation ourselves so hidden questions do not block navigation.
+getElement("quizForm").noValidate = true;
+
+// Check one question before moving forward.
+function validateQuestion(index) {
+    if (index === 0) {
+        if (selectedShow === null) {
+            getElement("quizMessage").textContent =
+                "Search for a show and select it before continuing.";
+
+            getElement("showSearch").focus();
+            return false;
+        }
+
+        return true;
+    }
+
+    let select = questions[index].querySelector("select");
+
+    if (select.value === "") {
+        getElement("quizMessage").textContent =
+            "Choose an answer before continuing.";
+
+        let firstTile = questions[index].querySelector(".answer-tile");
+
+        if (firstTile) {
+            firstTile.focus();
+        }
+
+        return false;
+    }
+
+    return true;
 }
 
 // Start the quiz.
-document.querySelector("#startButton").addEventListener("click", function () {
+getElement("startButton").addEventListener("click", function () {
     showSection("quiz");
+    showQuestion(0, true);
 });
 
-// Search for shows.
-document.querySelector("#searchForm").addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    let query = document.querySelector("#showSearch").value.trim();
-    let message = document.querySelector("#searchMessage");
-    let results = document.querySelector("#showResults");
-    let searchButton = document.querySelector("#searchButton");
-
-    if (searchButton.disabled) {
+// Next question.
+getElement("nextButton").addEventListener("click", function () {
+    if (!validateQuestion(currentQuestion)) {
         return;
     }
+
+    if (currentQuestion < questions.length - 1) {
+        showQuestion(currentQuestion + 1, true);
+    }
+});
+
+// Previous question.
+getElement("backButton").addEventListener("click", function () {
+    if (currentQuestion > 0) {
+        showQuestion(currentQuestion - 1, true);
+    }
+});
+
+// Search TVmaze.
+getElement("searchForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    let query = getElement("showSearch").value.trim();
+    let message = getElement("searchMessage");
+    let results = getElement("showResults");
+    let searchButton = getElement("searchButton");
 
     if (query === "") {
         message.textContent = "Enter a show title first.";
         return;
     }
 
-    results.replaceChildren();
-    message.textContent = "Searching...";
-    searchButton.disabled = true;
+    // Cancel an earlier request if necessary.
+    if (searchController) {
+        searchController.abort();
+    }
 
-    // Stop the request if it takes longer than 12 seconds.
     let controller = new AbortController();
+    searchController = controller;
+
     let timeout = setTimeout(function () {
         controller.abort();
     }, 12000);
+
+    results.replaceChildren();
+    results.className = "row g-2 mt-3";
+
+    message.textContent = "Searching...";
+    searchButton.disabled = true;
 
     try {
         let url =
@@ -271,32 +435,37 @@ document.querySelector("#searchForm").addEventListener("submit", async function 
 
         let data = await response.json();
 
-        if (data.length === 0) {
-            message.textContent = "No shows found. Try another title.";
-        } else {
-            message.textContent = "Choose your show:";
+        // Ignore responses from a canceled or older search.
+        if (searchController !== controller) {
+            return;
         }
 
-        // Display up to six matching shows.
+        message.textContent = data.length
+            ? "Choose your show:"
+            : "No shows found. Try another title.";
+
         data.slice(0, 6).forEach(function (item) {
             let show = item.show;
-            let paragraph = document.createElement("p");
-            let button = document.createElement("button");
 
+            let column = document.createElement("div");
+            column.className = "col-12 col-sm-6";
+
+            let button = document.createElement("button");
             button.type = "button";
-            button.textContent = show.name;
+            button.className =
+                "btn show-choice w-100 h-100 text-start";
+
+            let title = show.name;
 
             if (show.premiered) {
-                button.textContent +=
-                    " (" + show.premiered.slice(0, 4) + ")";
+                title += " (" + show.premiered.slice(0, 4) + ")";
             }
+
+            button.textContent = title;
 
             button.setAttribute(
                 "aria-pressed",
-                String(
-                    selectedShow !== null &&
-                    selectedShow.id === show.id
-                )
+                String(selectedShow !== null && selectedShow.id === show.id)
             );
 
             button.addEventListener("click", function () {
@@ -308,46 +477,74 @@ document.querySelector("#searchForm").addEventListener("submit", async function 
 
                 button.setAttribute("aria-pressed", "true");
 
-                document.querySelector("#selectedShow").textContent =
+                getElement("selectedShow").textContent =
                     "Selected show: " + show.name;
 
-                document.querySelector("#quizMessage").textContent = "";
+                getElement("quizMessage").textContent = "";
             });
 
-            paragraph.append(button);
-            results.append(paragraph);
+            column.append(button);
+            results.append(column);
         });
     } catch (error) {
-        message.textContent =
-            "Could not load shows. Check your connection and try searching again.";
+        if (searchController === controller) {
+            message.textContent =
+                "Could not load shows. Check your connection and try again.";
+        }
     } finally {
         clearTimeout(timeout);
-        searchButton.disabled = false;
+
+        if (searchController === controller) {
+            searchController = null;
+            searchButton.disabled = false;
+        }
     }
 });
 
-// Create the six-part personality profile.
-document.querySelector("#quizForm").addEventListener("submit", function (event) {
+// Add a paragraph to the comparison area.
+function addComparison(text) {
+    let paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    getElement("comparisonText").append(paragraph);
+}
+
+// Generate the profile.
+getElement("quizForm").addEventListener("submit", function (event) {
     event.preventDefault();
 
-    if (selectedShow === null) {
-        document.querySelector("#quizMessage").textContent =
-            "Search for and select a show first.";
-
-        document.querySelector("#showSearch").focus();
+    // An early submission advances only one question.
+    if (currentQuestion !== questions.length - 1) {
+        getElement("nextButton").click();
         return;
     }
 
-    let color = document.querySelector("#color").value;
-    let dessert = document.querySelector("#dessert").value;
-    let boardGame = document.querySelector("#boardGame").value;
-    let drink = document.querySelector("#drink").value;
-    let sport = document.querySelector("#sport").value;
+    // Verify all six answers before generating results.
+    for (let i = 0; i < questions.length; i++) {
+        let unanswered;
+
+        if (i === 0) {
+            unanswered = selectedShow === null;
+        } else {
+            unanswered =
+                questions[i].querySelector("select").value === "";
+        }
+
+        if (unanswered) {
+            showQuestion(i, false);
+            validateQuestion(i);
+            return;
+        }
+    }
+
+    let color = getElement("color").value;
+    let dessert = getElement("dessert").value;
+    let boardGame = getElement("boardGame").value;
+    let drink = getElement("drink").value;
+    let sport = getElement("sport").value;
 
     let genre = chooseGenre(selectedShow.genres || []);
     let previousProfile = currentProfile;
 
-    // Connect each answer to its descriptions and HTML elements.
     let sections = [
         {
             name: "Comfort show",
@@ -426,20 +623,19 @@ document.querySelector("#quizForm").addEventListener("submit", function (event) 
 
     currentProfile = {};
 
-    document.querySelector("#comparisonText").replaceChildren();
-    document.querySelector("#comparison").hidden =
-        previousProfile === null;
+    getElement("comparisonText").replaceChildren();
+    getElement("comparison").hidden = previousProfile === null;
 
     let changed = false;
 
     sections.forEach(function (section) {
         let description;
 
-        // Keep the previous sentence when its answer stays the same.
-        if (
+        let sameAnswer =
             previousProfile &&
-            previousProfile[section.answerKey] === section.answer
-        ) {
+            previousProfile[section.answerKey] === section.answer;
+
+        if (sameAnswer) {
             description = previousProfile[section.resultKey];
         } else {
             description = randomItem(section.descriptions);
@@ -448,14 +644,14 @@ document.querySelector("#quizForm").addEventListener("submit", function (event) 
         currentProfile[section.answerKey] = section.answer;
         currentProfile[section.resultKey] = description;
 
-        document.getElementById(section.resultId).textContent =
-            description;
+        getElement(section.resultId).textContent = description;
 
-        document.getElementById(section.explanationId).textContent =
+        getElement(section.explanationId).textContent =
             section.explanation +
-            " The app randomly selected one sentence from that list.";
+            (sameAnswer
+                ? " We kept your previously selected sentence because this answer stayed the same."
+                : " The app randomly selected one sentence from that list.");
 
-        // Compare only the answers that changed.
         if (
             previousProfile &&
             previousProfile[section.answerKey] !== section.answer
@@ -470,7 +666,7 @@ document.querySelector("#quizForm").addEventListener("submit", function (event) 
         }
     });
 
-    document.querySelector("#answerSummary").textContent =
+    getElement("answerSummary").textContent =
         selectedShow.name + " / " +
         color + " / " +
         dessert + " / " +
@@ -479,31 +675,28 @@ document.querySelector("#quizForm").addEventListener("submit", function (event) 
         sport;
 
     if (previousProfile) {
-        if (!changed) {
-            addComparison(
-                "Your answers stayed the same, so your profile did too."
-            );
-        } else {
+        if (changed) {
             addComparison(
                 "Only changed answers get a new random selection. " +
                 "Different answers can sometimes produce the same sentence."
             );
+        } else {
+            addComparison(
+                "Your answers stayed the same, so your profile did too."
+            );
         }
     }
 
-    document.querySelector("#explanation").hidden = true;
-
-    document.querySelector("#explainButton").setAttribute(
-        "aria-expanded",
-        "false"
-    );
+    getElement("explanation").hidden = true;
+    getElement("explainButton").setAttribute("aria-expanded", "false");
 
     showSection("results");
+    focusHeading(document.querySelector("#results h2"));
 });
 
-// Show or hide the explanation.
-document.querySelector("#explainButton").addEventListener("click", function () {
-    let explanation = document.querySelector("#explanation");
+// Toggle the explanation.
+getElement("explainButton").addEventListener("click", function () {
+    let explanation = getElement("explanation");
     explanation.hidden = !explanation.hidden;
 
     this.setAttribute(
@@ -512,133 +705,46 @@ document.querySelector("#explainButton").addEventListener("click", function () {
     );
 });
 
-// Return to the quiz while keeping the selected answers.
-document.querySelector("#changeButton").addEventListener("click", function () {
+// Edit answers without clearing them.
+getElement("changeButton").addEventListener("click", function () {
     showSection("quiz");
+    showQuestion(0, true);
 });
 
-// Clear the answers and start again.
-document.querySelector("#restartButton").addEventListener("click", function () {
+// Clear everything and return to the introduction.
+getElement("restartButton").addEventListener("click", function () {
+    if (searchController) {
+        searchController.abort();
+        searchController = null;
+    }
+
     selectedShow = null;
     currentProfile = null;
 
-    document.querySelector("#searchForm").reset();
-    document.querySelector("#quizForm").reset();
+    getElement("searchForm").reset();
+    getElement("quizForm").reset();
+    getElement("searchButton").disabled = false;
 
-    document.querySelector("#showResults").replaceChildren();
-    document.querySelector("#selectedShow").textContent = "";
-    document.querySelector("#searchMessage").textContent = "";
-    document.querySelector("#quizMessage").textContent = "";
-
-    document.querySelector("#explanation").hidden = true;
-    document.querySelector("#comparison").hidden = true;
-    document.querySelector("#comparisonText").replaceChildren();
-
-    document.querySelector("#explainButton").setAttribute(
-        "aria-expanded",
-        "false"
-    );
-
-    showSection("intro");
-});
-
-// Display one question at a time and validate before continuing.
-
-let currentQuestion = 0;
-const questions = document.querySelectorAll("#quiz .question");
-
-function showQuestion(index, moveFocus) {
-    currentQuestion = index;
-
-    // Show only the current question.
-    questions.forEach(function (question, questionIndex) {
-        question.hidden = questionIndex !== currentQuestion;
+    document.querySelectorAll(".answer-tile").forEach(function (button) {
+        button.setAttribute("aria-pressed", "false");
     });
 
-    document.querySelector("#questionProgress").textContent =
-        "Question " + (currentQuestion + 1) + " of " + questions.length;
+    getElement("showResults").replaceChildren();
+    getElement("selectedShow").textContent = "";
+    getElement("searchMessage").textContent = "";
+    getElement("quizMessage").textContent = "";
 
-    // Back appears after the first question.
-    document.querySelector("#backButton").hidden =
-        currentQuestion === 0;
+    getElement("explanation").hidden = true;
+    getElement("comparison").hidden = true;
+    getElement("comparisonText").replaceChildren();
 
-    // The final question uses See My Profile instead of Next.
-    let lastQuestion = currentQuestion === questions.length - 1;
+    getElement("explainButton").setAttribute("aria-expanded", "false");
 
-    document.querySelector("#nextButton").hidden = lastQuestion;
-    document.querySelector("#profileButton").hidden = !lastQuestion;
-
-    document.querySelector("#quizMessage").textContent = "";
-
-    if (moveFocus) {
-        document.querySelector("#questionHeading").focus();
-    }
-}
-
-// Continue only when the current question has an answer.
-document.querySelector("#nextButton").addEventListener("click", function () {
-    if (currentQuestion === 0) {
-        if (selectedShow === null) {
-            document.querySelector("#quizMessage").textContent =
-                "Search for a show and select it before continuing.";
-
-            document.querySelector("#showSearch").focus();
-            return;
-        }
-    } else {
-        let select = questions[currentQuestion].querySelector("select");
-
-        if (!select.reportValidity()) {
-            return;
-        }
-    }
-
-    if (currentQuestion < questions.length - 1) {
-        showQuestion(currentQuestion + 1, true);
-    }
-});
-
-// Go back without clearing answers.
-document.querySelector("#backButton").addEventListener("click", function () {
-    if (currentQuestion > 0) {
-        showQuestion(currentQuestion - 1, true);
-    }
-});
-
-// Open the first question when starting.
-document.querySelector("#startButton").addEventListener("click", function () {
-    showQuestion(0, true);
-});
-
-// Return to the first question when editing answers.
-// Existing selections stay saved.
-document.querySelector("#changeButton").addEventListener("click", function () {
-    showQuestion(0, true);
-});
-
-// Reset the question position when restarting.
-document.querySelector("#restartButton").addEventListener("click", function () {
     showQuestion(0, false);
+    showSection("intro");
+    getElement("startButton").focus();
 });
 
-// Prevent an early form submission from skipping questions.
-document.querySelector("#quizForm").addEventListener("submit", function (event) {
-    if (currentQuestion !== questions.length - 1) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        document.querySelector("#nextButton").click();
-    }
-}, true);
-
-// If an unanswered field needs attention, show its question first.
-document.querySelector("#quizForm").addEventListener("invalid", function (event) {
-    let question = event.target.closest(".question");
-    let index = Array.from(questions).indexOf(question);
-
-    if (index !== -1 && index !== currentQuestion) {
-        showQuestion(index, false);
-    }
-}, true);
-
-// Set up the first question when the page loads.
+// Initial screen.
+showSection("intro");
 showQuestion(0, false);

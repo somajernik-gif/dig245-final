@@ -3,234 +3,516 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Based on Basically Nothing</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous"
+        
+    >
+<link rel="stylesheet" href="assets/css/styles.css">
+   
 </head>
 
 <body>
+    <!-- [AI-Assisted: ChatGPT]
+         Bootstrap layout for the existing six-question quiz.
+    -->
 
-    <header>
-        <h1>Based on Basically Nothing</h1>
-        <p>Six favorites. A lot of assumptions.</p>
-    </header>
+    <div class="container py-4 py-md-5">
 
-    <main>
-        <section id="intro">
-            <p>
-                Pick your comfort show, favorite color, dessert, board game,
-                drink, and sport. Find out what they supposedly say about you.
+        <header class="text-center mb-4 mb-md-5">
+            <h1 class="display-4 fw-bold mb-3">
+                Based on Basically Nothing
+            </h1>
+
+            <p class="lead mb-0">
+                Six favorites. A lot of assumptions.
             </p>
-            <button id="startButton" type="button">Start Quiz</button>
-        </section>
+        </header>
 
-        <!-- [AI-Generated: ChatGPT] Quiz screens and navigation. -->
+        <main class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8">
 
-<section id="quiz" hidden>
-    <h2 id="questionHeading" tabindex="-1">Tell us your favorites</h2>
-    <p id="questionProgress" aria-live="polite">Question 1 of 6</p>
+                <!-- INTRODUCTION -->
+                <section
+                    id="intro"
+                    class="card quiz-card rounded-4 shadow-sm"
+                >
+                    <div class="card-body text-center p-4 p-md-5">
+                        <p class="small text-uppercase mb-3">
+                            A personality quiz
+                        </p>
 
-    <!-- Question 1 -->
-    <div class="question">
-        <form id="searchForm">
-            <label for="showSearch">What is your comfort show?</label>
+                        <h2 class="card-title fw-bold mb-4">
+                            What do your favorites say about you?
+                        </h2>
 
-            <input
-                id="showSearch"
-                type="text"
-                placeholder="Example: New Girl"
-                required
-            >
+                        <p class="card-text fs-5 mb-4">
+                            Pick your comfort show, favorite color, dessert,
+                            board game, drink, and sport. Find out what they
+                            supposedly say about you.
+                        </p>
 
-            <button id="searchButton" type="submit">Search</button>
-        </form>
+                        <button
+                            id="startButton"
+                            type="button"
+                            class="btn btn-purple btn-lg rounded-pill px-5"
+                        >
+                            Start Quiz
+                        </button>
 
-        <p id="searchMessage" role="status"></p>
-        <div id="showResults"></div>
-        <p id="selectedShow" role="status"></p>
+                        <p class="mt-4 mb-0">
+                            <a href="#about" class="link-dark">
+                                About this project
+                            </a>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- QUIZ -->
+                <section
+                    id="quiz"
+                    class="card quiz-card rounded-4 shadow-sm"
+                    hidden
+                >
+                    <div class="card-body p-4 p-md-5">
+
+                        <h2
+                            id="questionHeading"
+                            class="visually-hidden"
+                            tabindex="-1"
+                        >
+                            Tell us your favorites
+                        </h2>
+
+                        <p
+                            id="questionProgress"
+                            class="small fst-italic mb-4"
+                            aria-live="polite"
+                        >
+                            Question 1 of 6
+                        </p>
+
+                        <!-- QUESTION 1: SHOW -->
+                        <div class="question">
+                            <form id="searchForm">
+                                <label
+                                    for="showSearch"
+                                    class="question-title text-center mb-4"
+                                >
+                                    What’s your<br>comfort show?
+                                </label>
+
+                                <div class="row g-2 justify-content-center">
+                                    <div class="col-12 col-sm-8">
+                                        <input
+                                            id="showSearch"
+                                            type="text"
+                                            class="form-control form-control-lg pink-search rounded-pill"
+                                            placeholder="Example: New Girl"
+                                            required
+                                        >
+                                    </div>
+
+                                    <div class="col-12 col-sm-auto">
+                                        <button
+                                            id="searchButton"
+                                            type="submit"
+                                            class="btn btn-purple btn-lg rounded-pill w-100"
+                                        >
+                                            Search
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <p
+                                id="searchMessage"
+                                class="small text-center mt-3"
+                                role="status"
+                            ></p>
+
+                            <div id="showResults"></div>
+
+                            <p
+                                id="selectedShow"
+                                class="text-center fw-semibold mt-3"
+                                role="status"
+                            ></p>
+                        </div>
+
+                        <form id="quizForm">
+
+                            <!-- QUESTION 2: COLOR -->
+                            <div class="question" hidden>
+                                <label
+                                    for="color"
+                                    class="question-title text-center mb-4"
+                                >
+                                    What’s your<br>favorite color?
+                                </label>
+
+                                <select
+                                    id="color"
+                                    class="form-select form-select-lg"
+                                    required
+                                >
+                                    <option value="">Choose a color</option>
+                                    <option value="Pink">Pink</option>
+                                    <option value="Blue">Blue</option>
+                                    <option value="Purple">Purple</option>
+                                    <option value="Green">Green</option>
+                                    <option value="Yellow">Yellow</option>
+                                    <option value="Red">Red</option>
+                                </select>
+                            </div>
+
+                            <!-- QUESTION 3: DESSERT -->
+                            <div class="question" hidden>
+                                <label
+                                    for="dessert"
+                                    class="question-title text-center mb-4"
+                                >
+                                    What’s your<br>favorite dessert?
+                                </label>
+
+                                <select
+                                    id="dessert"
+                                    class="form-select form-select-lg"
+                                    required
+                                >
+                                    <option value="">Choose a dessert</option>
+                                    <option value="Brownies">Brownies</option>
+                                    <option value="Cookies">Cookies</option>
+                                    <option value="Cake">Cake</option>
+                                    <option value="Ice cream">Ice cream</option>
+                                    <option value="Pie">Pie</option>
+                                    <option value="Cheesecake">Cheesecake</option>
+                                </select>
+                            </div>
+
+                            <!-- QUESTION 4: BOARD GAME -->
+                            <div class="question" hidden>
+                                <label
+                                    for="boardGame"
+                                    class="question-title text-center mb-4"
+                                >
+                                    What’s your go-to<br>board game?
+                                </label>
+
+                                <select
+                                    id="boardGame"
+                                    class="form-select form-select-lg"
+                                    required
+                                >
+                                    <option value="">Choose a board game</option>
+                                    <option value="Monopoly">Monopoly</option>
+                                    <option value="Clue">Clue</option>
+                                    <option value="Scrabble">Scrabble</option>
+                                    <option value="Catan">Catan</option>
+                                    <option value="Sorry!">Sorry!</option>
+                                    <option value="The Game of Life">
+                                        The Game of Life
+                                    </option>
+                                    <option value="Other">
+                                        Other / I don't play
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- QUESTION 5: DRINK -->
+                            <div class="question" hidden>
+                                <label
+                                    for="drink"
+                                    class="question-title text-center mb-4"
+                                >
+                                    What’s your<br>favorite drink?
+                                </label>
+
+                                <select
+                                    id="drink"
+                                    class="form-select form-select-lg"
+                                    required
+                                >
+                                    <option value="">Choose a drink</option>
+                                    <option value="Coffee">Coffee</option>
+                                    <option value="Tea">Tea</option>
+                                    <option value="Water">Water</option>
+                                    <option value="Soda">Soda</option>
+                                    <option value="Lemonade">Lemonade</option>
+                                    <option value="Smoothie">Smoothie</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- QUESTION 6: SPORT -->
+                            <div class="question" hidden>
+                                <label
+                                    for="sport"
+                                    class="question-title text-center mb-4"
+                                >
+                                    What’s your<br>favorite sport?
+                                </label>
+
+                                <select
+                                    id="sport"
+                                    class="form-select form-select-lg"
+                                    required
+                                >
+                                    <option value="">Choose a sport</option>
+                                    <option value="Lacrosse">Lacrosse</option>
+                                    <option value="Soccer">Soccer</option>
+                                    <option value="Basketball">Basketball</option>
+                                    <option value="Football">Football</option>
+                                    <option value="Tennis">Tennis</option>
+                                    <option value="Volleyball">Volleyball</option>
+                                    <option value="Other">Other</option>
+                                    <option value="None">
+                                        I'm not into sports
+                                    </option>
+                                </select>
+                            </div>
+                        </form>
+
+                        <p
+                            id="quizMessage"
+                            class="text-danger mt-3"
+                            role="alert"
+                        ></p>
+
+                        <!-- BACK / NEXT -->
+                        <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+                            <button
+                                id="backButton"
+                                type="button"
+                                class="btn btn-outline-dark rounded-pill px-4"
+                                hidden
+                            >
+                                Previous
+                            </button>
+
+                            <button
+                                id="nextButton"
+                                type="button"
+                                class="btn btn-primary rounded-pill px-5 ms-auto"
+                            >
+                                Next
+                            </button>
+
+                            <button
+                                id="profileButton"
+                                type="submit"
+                                form="quizForm"
+                                class="btn btn-primary rounded-pill px-4 ms-auto"
+                                hidden
+                            >
+                                See My Profile
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RESULTS -->
+                <section
+                    id="results"
+                    class="card quiz-card rounded-4 shadow-sm"
+                    hidden
+                >
+                    <div class="card-body p-4 p-md-5">
+
+                        <p
+                            id="answerSummary"
+                            class="small fst-italic mb-4"
+                        ></p>
+
+                        <h2 class="text-center fw-bold mb-4">
+                            Your personality,<br>apparently
+                        </h2>
+
+                        <div class="row g-3">
+
+                            <div class="col-12 col-sm-6">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h3 class="h5 fw-bold">
+                                            You as a friend
+                                        </h3>
+                                        <p id="friendResult" class="card-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h3 class="h5 fw-bold">
+                                            Your ideal Friday
+                                        </h3>
+                                        <p id="fridayResult" class="card-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h3 class="h5 fw-bold">
+                                            Your signature habit
+                                        </h3>
+                                        <p id="habitResult" class="card-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h3 class="h5 fw-bold">
+                                            You on game night
+                                        </h3>
+                                        <p id="gameResult" class="card-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h3 class="h5 fw-bold">
+                                            Your everyday energy
+                                        </h3>
+                                        <p id="drinkResult" class="card-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="card h-100 border-0">
+                                    <div class="card-body">
+                                        <h3 class="h5 fw-bold">
+                                            Your competitive side
+                                        </h3>
+                                        <p id="sportResult" class="card-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="small text-center mt-4">
+                            This is a playful quiz, not a real personality
+                            assessment.
+                        </p>
+
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <button
+                                id="explainButton"
+                                type="button"
+                                class="btn btn-purple rounded-pill px-4"
+                                aria-expanded="false"
+                                aria-controls="explanation"
+                            >
+                                How did we get this?
+                            </button>
+
+                            <button
+                                id="changeButton"
+                                type="button"
+                                class="btn btn-outline-dark rounded-pill"
+                            >
+                                Change an answer
+                            </button>
+
+                            <button
+                                id="restartButton"
+                                type="button"
+                                class="btn btn-outline-dark rounded-pill"
+                            >
+                                Start Again
+                            </button>
+                        </div>
+
+                        <!-- EXPLANATION -->
+                        <section
+                            id="explanation"
+                            class="rounded-4 p-4 mt-4"
+                            hidden
+                        >
+                            <h3 class="h4 fw-bold text-center mb-4">
+                                Here is how we guessed
+                            </h3>
+
+                            <p id="showExplanation"></p>
+                            <p id="colorExplanation"></p>
+                            <p id="dessertExplanation"></p>
+                            <p id="gameExplanation"></p>
+                            <p id="drinkExplanation"></p>
+                            <p id="sportExplanation"></p>
+
+                            <hr>
+
+                            <p class="mb-0">
+                                These connections were made up. The app
+                                randomly picked sentences from lists assigned
+                                to your answers. It keeps each sentence until
+                                you change the related answer or start again.
+                            </p>
+                        </section>
+
+                        <!-- COMPARISON -->
+                        <section
+                            id="comparison"
+                            class="rounded-4 p-4 mt-4"
+                            hidden
+                        >
+                            <h3 class="h4 fw-bold">What changed?</h3>
+                            <div id="comparisonText"></div>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- ABOUT -->
+                <section id="about" class="text-center mt-5 pt-4 border-top">
+                    <h2 class="h3 fw-bold mb-3">
+                        How much did we really know?
+                    </h2>
+
+                    <p>
+                        This project explores how websites use small pieces
+                        of information to make assumptions about people.
+                        A result can feel personal even when the connections
+                        are arbitrary.
+                    </p>
+
+                    <p class="small">
+                        Your answers stay in this page's memory until you
+                        refresh. Show searches are sent to TVmaze.
+                    </p>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="text-center small mt-5">
+            <p>A project by Sophie Majernik for DIG 245.</p>
+
+            <p>
+                Show information:
+                <a href="https://www.tvmaze.com/">TVmaze</a>,
+                licensed under
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                    CC BY-SA 4.0
+                </a>.
+            </p>
+        </footer>
+
     </div>
 
-    <form id="quizForm">
-        <!-- Question 2 -->
-        <div class="question" hidden>
-            <label for="color">What is your favorite color?</label>
-
-            <select id="color" required>
-                <option value="">Choose a color</option>
-                <option value="Pink">Pink</option>
-                <option value="Blue">Blue</option>
-                <option value="Purple">Purple</option>
-                <option value="Green">Green</option>
-                <option value="Yellow">Yellow</option>
-                <option value="Red">Red</option>
-            </select>
-        </div>
-
-        <!-- Question 3 -->
-        <div class="question" hidden>
-            <label for="dessert">What is your favorite dessert?</label>
-
-            <select id="dessert" required>
-                <option value="">Choose a dessert</option>
-                <option value="Brownies">Brownies</option>
-                <option value="Cookies">Cookies</option>
-                <option value="Cake">Cake</option>
-                <option value="Ice cream">Ice cream</option>
-                <option value="Pie">Pie</option>
-                <option value="Cheesecake">Cheesecake</option>
-            </select>
-        </div>
-
-        <!-- Question 4 -->
-        <div class="question" hidden>
-            <label for="boardGame">What is your favorite board game?</label>
-
-            <select id="boardGame" required>
-                <option value="">Choose a board game</option>
-                <option value="Monopoly">Monopoly</option>
-                <option value="Clue">Clue</option>
-                <option value="Scrabble">Scrabble</option>
-                <option value="Catan">Catan</option>
-                <option value="Sorry!">Sorry!</option>
-                <option value="The Game of Life">The Game of Life</option>
-                <option value="Other">Other / I don't play</option>
-            </select>
-        </div>
-
-        <!-- Question 5 -->
-        <div class="question" hidden>
-            <label for="drink">What is your favorite drink?</label>
-
-            <select id="drink" required>
-                <option value="">Choose a drink</option>
-                <option value="Coffee">Coffee</option>
-                <option value="Tea">Tea</option>
-                <option value="Water">Water</option>
-                <option value="Soda">Soda</option>
-                <option value="Lemonade">Lemonade</option>
-                <option value="Smoothie">Smoothie</option>
-                <option value="Other">Other</option>
-            </select>
-        </div>
-
-        <!-- Question 6 -->
-        <div class="question" hidden>
-            <label for="sport">What is your favorite sport?</label>
-
-            <select id="sport" required>
-                <option value="">Choose a sport</option>
-                <option value="Lacrosse">Lacrosse</option>
-                <option value="Soccer">Soccer</option>
-                <option value="Basketball">Basketball</option>
-                <option value="Football">Football</option>
-                <option value="Tennis">Tennis</option>
-                <option value="Volleyball">Volleyball</option>
-                <option value="Other">Other</option>
-                <option value="None">I'm not into sports</option>
-            </select>
-        </div>
-    </form>
-
-    <p id="quizMessage" role="alert"></p>
-
-    <div>
-        <button id="backButton" type="button" hidden>Back</button>
-        <button id="nextButton" type="button">Next</button>
-
-        <button
-            id="profileButton"
-            type="submit"
-            form="quizForm"
-            hidden
-        >
-            See My Profile
-        </button>
-    </div>
-</section>
-
-        <section id="results" hidden>
-            <h2>Your personality, apparently</h2>
-            <p id="answerSummary"></p>
-
-            <h3>You as a friend</h3>
-            <p id="friendResult"></p>
-
-            <h3>Your ideal Friday</h3>
-            <p id="fridayResult"></p>
-
-            <h3>Your signature habit</h3>
-            <p id="habitResult"></p>
-
-            <h3>You on game night</h3>
-            <p id="gameResult"></p>
-
-            <h3>Your everyday energy</h3>
-            <p id="drinkResult"></p>
-
-            <h3>Your competitive side</h3>
-            <p id="sportResult"></p>
-
-            <p>This is a playful quiz, not a real personality assessment.</p>
-
-            <button
-                id="explainButton"
-                type="button"
-                aria-expanded="false"
-                aria-controls="explanation"
-            >
-                How did we get this?
-            </button>
-
-            <button id="changeButton" type="button">Change an answer</button>
-            <button id="restartButton" type="button">Start Again</button>
-
-            <section id="explanation" hidden>
-                <h3>Here is how we guessed</h3>
-                <p id="showExplanation"></p>
-                <p id="colorExplanation"></p>
-                <p id="dessertExplanation"></p>
-                <p id="gameExplanation"></p>
-                <p id="drinkExplanation"></p>
-                <p id="sportExplanation"></p>
-
-                <p>
-                    These connections were made up. The app randomly picked
-                    sentences from lists assigned to your answers. It keeps
-                    each sentence until you change the related answer or
-                    start again.
-                </p>
-            </section>
-
-            <section id="comparison" hidden>
-                <h3>What changed?</h3>
-                <div id="comparisonText"></div>
-            </section>
-        </section>
-
-        <section>
-            <h2>About this project</h2>
-            <p>
-                This project explores how websites use small pieces of
-                information to make assumptions about people. A result
-                can feel personal even when the connections are arbitrary.
-            </p>
-            <p>
-                Your answers stay in this page's memory until you refresh.
-                Show searches are sent to TVmaze.
-            </p>
-        </section>
-    </main>
-
-    <footer>
-        <p>A project by Sophie Majernik for DIG 245.</p>
-        <p>
-            Show information:
-            <a href="https://www.tvmaze.com/">TVmaze</a>,
-            licensed under
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-                CC BY-SA 4.0
-            </a>.
-        </p>
-    </footer>
-
+    <!-- Existing quiz logic -->
     <script src="assets/js/main.js"></script>
 </body>
 </html>

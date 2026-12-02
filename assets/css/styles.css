@@ -1,2 +1,374 @@
+/* 
+   Theme styling alongside Bootstrap's grid, cards, and buttons.
+*/
 
+/* Preserve the JavaScript show/hide behavior. */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background-color: #fff8ef;
+    color: #352442;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+.question-title {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+header h1 {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header .lead {
+    font-size: 1.1rem;
+}
+
+/* Main Bootstrap cards */
+
+.quiz-card {
+    background-color: #fff8ef;
+    border-color: #ded2e3;
+}
+
+#intro .card-body {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+}
+
+#intro .card-text {
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#quiz > .card-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 510px;
+}
+
+#quiz > .card-body > .d-flex {
+    margin-top: auto !important;
+    padding-top: 2rem;
+}
+
+/* Question screens */
+
+#questionProgress {
+    font-size: 0.85rem;
+}
+
+.question {
+    min-height: 260px;
+}
+
+.question-title {
+    display: block;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.85rem;
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+/* Search field */
+
+.pink-search {
+    background-color: #f6d5f3;
+    border-color: #a92ca8;
+    color: #352442;
+}
+
+.pink-search::placeholder {
+    color: #624260;
+}
+
+.pink-search:focus {
+    background-color: #fff0fd;
+    border-color: #a92ca8;
+    color: #352442;
+    box-shadow: 0 0 0 0.25rem rgba(169, 44, 168, 0.2);
+}
+
+#searchMessage,
+#selectedShow {
+    font-size: 0.9rem;
+}
+
+#searchMessage:empty,
+#selectedShow:empty,
+#quizMessage:empty {
+    display: none;
+}
+
+/* Custom purple Bootstrap button */
+
+.btn-purple {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #352442;
+    --bs-btn-border-color: #352442;
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #50345f;
+    --bs-btn-hover-border-color: #50345f;
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #50345f;
+    --bs-btn-active-border-color: #50345f;
+
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: #352442;
+    --bs-btn-disabled-border-color: #352442;
+
+    --bs-btn-focus-shadow-rgb: 80, 52, 95;
+}
+
+#startButton,
+#nextButton,
+#profileButton {
+    min-width: 130px;
+}
+
+#backButton {
+    border-color: transparent;
+}
+
+/* Answer tiles use Bootstrap rows and columns. */
+
+.answer-grid {
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.answer-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 95px;
+    padding: 1rem 0.75rem;
+
+    border: 2px solid #cbbbd1;
+    border-radius: 0.35rem;
+
+    background-color: #eee5f3;
+    color: #352442;
+
+    font-size: 0.95rem;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.answer-tile:hover {
+    background-color: #e0cee8;
+    border-color: #795187;
+    color: #352442;
+}
+
+.answer-tile[aria-pressed="true"] {
+    border-color: #352442;
+    outline: 3px solid #352442;
+    outline-offset: 3px;
+}
+
+.selection-check {
+    display: none;
+    position: absolute;
+    top: 5px;
+    right: 7px;
+
+    width: 23px;
+    height: 23px;
+
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #352442;
+
+    font-size: 16px;
+    line-height: 23px;
+    text-align: center;
+}
+
+.answer-tile[aria-pressed="true"] .selection-check {
+    display: block;
+}
+
+/* Color tiles */
+
+.color-tile[data-color="Pink"] {
+    background-color: #f01fa8;
+}
+
+.color-tile[data-color="Blue"] {
+    background-color: #2323db;
+}
+
+.color-tile[data-color="Purple"] {
+    background-color: #811bd4;
+}
+
+.color-tile[data-color="Green"] {
+    background-color: #58b961;
+}
+
+.color-tile[data-color="Yellow"] {
+    background-color: #f8e936;
+}
+
+.color-tile[data-color="Red"] {
+    background-color: #ff2020;
+}
+
+/* A pale label keeps every color name readable. */
+.color-tile .tile-label {
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.25rem;
+    background-color: #fff8ef;
+    color: #352442;
+}
+
+/* Different soft backgrounds for other categories */
+
+.answer-grid[data-select-id="dessert"] .answer-tile {
+    background-color: #f4d7c5;
+}
+
+.answer-grid[data-select-id="boardGame"] .answer-tile {
+    background-color: #ddd1ed;
+}
+
+.answer-grid[data-select-id="drink"] .answer-tile {
+    background-color: #d8e8d2;
+}
+
+.answer-grid[data-select-id="sport"] .answer-tile {
+    background-color: #d6e4f4;
+}
+
+/* Show search choices */
+
+.show-choice {
+    padding: 0.85rem 1rem;
+    border: 1px solid #b8a8c1;
+    background-color: #ffffff;
+    color: #352442;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.show-choice:hover {
+    border-color: #795187;
+    background-color: #f5e9f7;
+    color: #352442;
+}
+
+.show-choice[aria-pressed="true"] {
+    border: 2px solid #352442;
+    background-color: #f4b8cd;
+    color: #352442;
+    font-weight: bold;
+}
+
+/* Results */
+
+#answerSummary {
+    color: #65536e;
+    overflow-wrap: anywhere;
+}
+
+#results .row .card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+}
+
+#results .card-text {
+    margin-bottom: 0;
+}
+
+#results h3 {
+    line-height: 1.3;
+}
+
+#explanation {
+    background-color: #eee5f3;
+}
+
+#comparison {
+    background-color: #fbe9f0;
+}
+
+#explanation p,
+#comparison p {
+    overflow-wrap: anywhere;
+}
+
+/* About and footer */
+
+#about {
+    border-color: #ded2e3 !important;
+}
+
+#about p {
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+footer {
+    color: #65536e;
+}
+
+footer a {
+    color: #633a78;
+}
+
+/* Keyboard focus */
+
+.answer-tile:focus-visible,
+.show-choice:focus-visible {
+    outline: 3px solid #352442;
+    outline-offset: 5px;
+    box-shadow: none;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+    header h1 {
+        font-size: 2.25rem;
+    }
+
+    .question-title {
+        font-size: 1.55rem;
+    }
+
+    #quiz > .card-body {
+        min-height: 470px;
+    }
+
+    .answer-tile {
+        min-height: 85px;
+        font-size: 0.9rem;
+    }
+
+    #intro .card-body {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+}
 /* css */
