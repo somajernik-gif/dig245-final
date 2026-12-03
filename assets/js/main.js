@@ -9,6 +9,16 @@ let searchController = null;
 
 const questions = document.querySelectorAll("#quiz .question");
 
+// Short, funny reactions shown after each answer.
+const reactionLines = [
+    "Respect.",
+    "We see you.",
+    "Interesting choice.",
+    "Noted.",
+    "Bold.",
+    "Honestly? Same."
+];
+
 const showDescriptions = {
     Comedy: [
         "You make awkward situations funny.",
@@ -72,9 +82,9 @@ const dessertDescriptions = {
         "You always offer someone the last bite.",
         "You think baking counts as making plans."
     ],
-    Cake: [
-        "You find a reason to celebrate the small things.",
-        "You treat a regular Tuesday like a special occasion."
+    Candy: [
+        "You keep a secret stash and only share it with people you trust.",
+        "You cannot walk past a candy aisle without a detour."
     ],
     "Ice cream": [
         "You always leave room for a treat.",
@@ -84,9 +94,9 @@ const dessertDescriptions = {
         "You have strong opinions about family recipes.",
         "You think the best conversations happen around a kitchen table."
     ],
-    Cheesecake: [
-        "You read the dessert menu before ordering dinner.",
-        "You know exactly which treat is worth saving room for."
+    Nothing: [
+        "You skip dessert and then steal one bite from everyone else's.",
+        "You would rather save room for the next plan."
     ]
 };
 
@@ -169,9 +179,9 @@ const sportDescriptions = {
         "You turn watching a game into an entire event.",
         "You have a strong opinion about the next play."
     ],
-    Tennis: [
-        "You enjoy a challenge you can take on yourself.",
-        "You call it a friendly match but still keep careful score."
+    Baseball: [
+        "You can talk through a whole game one inning at a time.",
+        "You stay patient until the big moment finally arrives."
     ],
     Volleyball: [
         "You are the first person cheering after a good play.",
@@ -209,6 +219,33 @@ function chooseGenre(genres) {
     return "General";
 }
 
+// Build or update the segmented progress bars at the top of the quiz.
+function updateProgressBars() {
+    let bars = getElement("progressBars");
+
+    if (bars.children.length !== questions.length) {
+        bars.replaceChildren();
+
+        for (let i = 0; i < questions.length; i++) {
+            let segment = document.createElement("div");
+            segment.className = "segment";
+            bars.append(segment);
+        }
+    }
+
+    Array.from(bars.children).forEach(function (segment, index) {
+        segment.classList.toggle("done", index < currentQuestion);
+        segment.classList.toggle("current", index === currentQuestion);
+    });
+}
+
+// Show a one-line reaction after an answer is picked.
+// The person moves on with the Next button.
+function showReaction(answer) {
+    getElement("reaction").textContent =
+        answer + "? " + randomItem(reactionLines);
+}
+
 // Show the introduction, quiz, or results.
 function showSection(sectionId) {
     getElement("intro").hidden = sectionId !== "intro";
@@ -225,6 +262,11 @@ function focusHeading(heading) {
 // Display one question.
 function showQuestion(index, moveFocus) {
     currentQuestion = index;
+
+    // Each question gets its own background color (see styles.css).
+    getElement("quiz").dataset.q = String(currentQuestion);
+    getElement("reaction").textContent = "";
+    updateProgressBars();
 
     questions.forEach(function (question, questionIndex) {
         question.hidden = questionIndex !== currentQuestion;
@@ -255,7 +297,9 @@ function createAnswerTiles(selectId) {
     let heading = document.createElement("h3");
     heading.id = selectId + "Heading";
     heading.className = label.className;
-    heading.textContent = label.textContent.trim();
+    // innerHTML keeps the <br> line break. textContent dropped it, which
+    // joined the words ("yourfavorite").
+    heading.innerHTML = label.innerHTML.trim();
 
     label.replaceWith(heading);
     select.setAttribute("aria-labelledby", heading.id);
@@ -288,6 +332,14 @@ function createAnswerTiles(selectId) {
             button.dataset.color = option.value;
         }
 
+        // Photo tiles: the option's data-image attribute holds the picture.
+        // Options without one (like "Other") stay plain tiles.
+        if (option.dataset.image) {
+            button.classList.add("photo-tile");
+            button.style.backgroundImage =
+                "url('" + option.dataset.image + "')";
+        }
+
         let text = document.createElement("span");
         text.className = "tile-label";
         text.textContent = option.textContent;
@@ -308,6 +360,9 @@ function createAnswerTiles(selectId) {
 
             button.setAttribute("aria-pressed", "true");
             getElement("quizMessage").textContent = "";
+
+            // React to the answer. Next moves on.
+            showReaction(option.textContent);
         });
 
         column.append(button);
@@ -481,6 +536,9 @@ getElement("searchForm").addEventListener("submit", async function (event) {
                     "Selected show: " + show.name;
 
                 getElement("quizMessage").textContent = "";
+
+                // React to the answer. Next moves on.
+                showReaction(show.name);
             });
 
             column.append(button);
@@ -674,6 +732,18 @@ getElement("quizForm").addEventListener("submit", function (event) {
         drink + " / " +
         sport;
 
+    // Show the six answers as chips.
+    getElement("answerChips").replaceChildren();
+
+    [selectedShow.name, color, dessert, boardGame, drink, sport].forEach(
+        function (label) {
+            let chip = document.createElement("span");
+            chip.className = "answer-chip";
+            chip.textContent = label;
+            getElement("answerChips").append(chip);
+        }
+    );
+
     if (previousProfile) {
         if (changed) {
             addComparison(
@@ -703,6 +773,43 @@ getElement("explainButton").addEventListener("click", function () {
         "aria-expanded",
         String(!explanation.hidden)
     );
+});
+
+// Copy the result as text so it can be pasted into a chat.
+getElement("copyButton").addEventListener("click", function () {
+    let button = this;
+
+    let text = [
+        "My personality, apparently (based on basically nothing):",
+        "",
+        "- As a friend: " + getElement("friendResult").textContent,
+        "- Ideal Friday: " + getElement("fridayResult").textContent,
+        "- Signature habit: " + getElement("habitResult").textContent,
+        "- On game night: " + getElement("gameResult").textContent,
+        "- Everyday energy: " + getElement("drinkResult").textContent,
+        "- Competitive side: " + getElement("sportResult").textContent
+    ].join("\n");
+
+    function showCopied(message) {
+        button.textContent = message;
+
+        setTimeout(function () {
+            button.textContent = "Copy my result";
+        }, 2000);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+            function () {
+                showCopied("Copied!");
+            },
+            function () {
+                showCopied("Could not copy");
+            }
+        );
+    } else {
+        showCopied("Could not copy");
+    }
 });
 
 // Edit answers without clearing them.

@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
+ 
     <title>Based on Basically Nothing</title>
-
+ 
     <!-- Bootstrap 5.3 -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
@@ -14,30 +14,37 @@
         crossorigin="anonymous"
         
     >
+    <!-- Fonts: chunky display face for headlines, clean sans for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
 <link rel="stylesheet" href="assets/css/styles.css">
    
 </head>
-
+ 
 <body>
     <!-- [AI-Assisted: ChatGPT]
          Bootstrap layout for the existing six-question quiz.
     -->
-
+ 
     <div class="container py-4 py-md-5">
-
+ 
         <header class="text-center mb-4 mb-md-5">
             <h1 class="display-4 fw-bold mb-3">
                 Based on Basically Nothing
             </h1>
-
+ 
             <p class="lead mb-0">
                 Six favorites. A lot of assumptions.
             </p>
         </header>
-
+ 
         <main class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-8">
-
+ 
                 <!-- INTRODUCTION -->
                 <section
                     id="intro"
@@ -47,17 +54,17 @@
                         <p class="small text-uppercase mb-3">
                             A personality quiz
                         </p>
-
+ 
                         <h2 class="card-title fw-bold mb-4">
                             What do your favorites say about you?
                         </h2>
-
+ 
                         <p class="card-text fs-5 mb-4">
                             Pick your comfort show, favorite color, dessert,
                             board game, drink, and sport. Find out what they
                             supposedly say about you.
                         </p>
-
+ 
                         <button
                             id="startButton"
                             type="button"
@@ -65,15 +72,15 @@
                         >
                             Start Quiz
                         </button>
-
+ 
                         <p class="mt-4 mb-0">
-                            <a href="#about" class="link-dark">
+                            <a href="#about">
                                 About this project
                             </a>
                         </p>
                     </div>
                 </section>
-
+ 
                 <!-- QUIZ -->
                 <section
                     id="quiz"
@@ -81,7 +88,7 @@
                     hidden
                 >
                     <div class="card-body p-4 p-md-5">
-
+ 
                         <h2
                             id="questionHeading"
                             class="visually-hidden"
@@ -89,15 +96,22 @@
                         >
                             Tell us your favorites
                         </h2>
-
+ 
+                        <!-- Segmented progress bars (filled by main.js) -->
+                        <div
+                            id="progressBars"
+                            class="progress-segments"
+                            aria-hidden="true"
+                        ></div>
+ 
                         <p
                             id="questionProgress"
-                            class="small fst-italic mb-4"
+                            class="small mb-4"
                             aria-live="polite"
                         >
                             Question 1 of 6
                         </p>
-
+ 
                         <!-- QUESTION 1: SHOW -->
                         <div class="question">
                             <form id="searchForm">
@@ -107,7 +121,7 @@
                                 >
                                     What’s your<br>comfort show?
                                 </label>
-
+ 
                                 <div class="row g-2 justify-content-center">
                                     <div class="col-12 col-sm-8">
                                         <input
@@ -118,7 +132,7 @@
                                             required
                                         >
                                     </div>
-
+ 
                                     <div class="col-12 col-sm-auto">
                                         <button
                                             id="searchButton"
@@ -130,24 +144,24 @@
                                     </div>
                                 </div>
                             </form>
-
+ 
                             <p
                                 id="searchMessage"
                                 class="small text-center mt-3"
                                 role="status"
                             ></p>
-
+ 
                             <div id="showResults"></div>
-
+ 
                             <p
                                 id="selectedShow"
                                 class="text-center fw-semibold mt-3"
                                 role="status"
                             ></p>
                         </div>
-
+ 
                         <form id="quizForm">
-
+ 
                             <!-- QUESTION 2: COLOR -->
                             <div class="question" hidden>
                                 <label
@@ -156,7 +170,7 @@
                                 >
                                     What’s your<br>favorite color?
                                 </label>
-
+ 
                                 <select
                                     id="color"
                                     class="form-select form-select-lg"
@@ -171,7 +185,7 @@
                                     <option value="Red">Red</option>
                                 </select>
                             </div>
-
+ 
                             <!-- QUESTION 3: DESSERT -->
                             <div class="question" hidden>
                                 <label
@@ -180,22 +194,22 @@
                                 >
                                     What’s your<br>favorite dessert?
                                 </label>
-
+ 
                                 <select
                                     id="dessert"
                                     class="form-select form-select-lg"
                                     required
                                 >
                                     <option value="">Choose a dessert</option>
-                                    <option value="Brownies">Brownies</option>
-                                    <option value="Cookies">Cookies</option>
-                                    <option value="Cake">Cake</option>
-                                    <option value="Ice cream">Ice cream</option>
-                                    <option value="Pie">Pie</option>
-                                    <option value="Cheesecake">Cheesecake</option>
+                                    <option value="Brownies" data-image="assets/img/dessert/brownies.png">Brownies</option>
+                                    <option value="Cookies" data-image="assets/img/dessert/cookies.png">Cookies</option>
+                                    <option value="Candy" data-image="assets/img/dessert/candy.png">Candy</option>
+                                    <option value="Ice cream" data-image="assets/img/dessert/ice-cream.png">Ice cream</option>
+                                    <option value="Pie" data-image="assets/img/dessert/pie.png">Pie</option>
+                                    <option value="Nothing">Nothing</option>
                                 </select>
                             </div>
-
+ 
                             <!-- QUESTION 4: BOARD GAME -->
                             <div class="question" hidden>
                                 <label
@@ -204,7 +218,7 @@
                                 >
                                     What’s your go-to<br>board game?
                                 </label>
-
+ 
                                 <select
                                     id="boardGame"
                                     class="form-select form-select-lg"
@@ -224,7 +238,7 @@
                                     </option>
                                 </select>
                             </div>
-
+ 
                             <!-- QUESTION 5: DRINK -->
                             <div class="question" hidden>
                                 <label
@@ -233,23 +247,23 @@
                                 >
                                     What’s your<br>favorite drink?
                                 </label>
-
+ 
                                 <select
                                     id="drink"
                                     class="form-select form-select-lg"
                                     required
                                 >
                                     <option value="">Choose a drink</option>
-                                    <option value="Coffee">Coffee</option>
-                                    <option value="Tea">Tea</option>
-                                    <option value="Water">Water</option>
-                                    <option value="Soda">Soda</option>
-                                    <option value="Lemonade">Lemonade</option>
-                                    <option value="Smoothie">Smoothie</option>
+                                    <option value="Coffee" data-image="assets/img/drink/coffee.png">Coffee</option>
+                                    <option value="Tea" data-image="assets/img/drink/tea.png">Tea</option>
+                                    <option value="Water" data-image="assets/img/drink/water.png">Water</option>
+                                    <option value="Soda" data-image="assets/img/drink/soda.png">Soda</option>
+                                    <option value="Lemonade" data-image="assets/img/drink/lemonade.png">Lemonade</option>
+                                    <option value="Smoothie" data-image="assets/img/drink/smoothie.jpg">Smoothie</option>
                                     <option value="Other">Other</option>
                                 </select>
                             </div>
-
+ 
                             <!-- QUESTION 6: SPORT -->
                             <div class="question" hidden>
                                 <label
@@ -258,19 +272,19 @@
                                 >
                                     What’s your<br>favorite sport?
                                 </label>
-
+ 
                                 <select
                                     id="sport"
                                     class="form-select form-select-lg"
                                     required
                                 >
                                     <option value="">Choose a sport</option>
-                                    <option value="Lacrosse">Lacrosse</option>
-                                    <option value="Soccer">Soccer</option>
-                                    <option value="Basketball">Basketball</option>
-                                    <option value="Football">Football</option>
-                                    <option value="Tennis">Tennis</option>
-                                    <option value="Volleyball">Volleyball</option>
+                                    <option value="Lacrosse" data-image="assets/img/sport/lacrosse.png">Lacrosse</option>
+                                    <option value="Soccer" data-image="assets/img/sport/soccer.png">Soccer</option>
+                                    <option value="Basketball" data-image="assets/img/sport/basketball.png">Basketball</option>
+                                    <option value="Football" data-image="assets/img/sport/football.jpg">Football</option>
+                                    <option value="Baseball" data-image="assets/img/sport/baseball.png">Baseball</option>
+                                    <option value="Volleyball" data-image="assets/img/sport/volleyball.jpg">Volleyball</option>
                                     <option value="Other">Other</option>
                                     <option value="None">
                                         I'm not into sports
@@ -278,13 +292,20 @@
                                 </select>
                             </div>
                         </form>
-
+ 
+                        <!-- One-line reaction after each answer -->
+                        <p
+                            id="reaction"
+                            class="reaction"
+                            role="status"
+                        ></p>
+ 
                         <p
                             id="quizMessage"
                             class="text-danger mt-3"
                             role="alert"
                         ></p>
-
+ 
                         <!-- BACK / NEXT -->
                         <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
                             <button
@@ -295,7 +316,7 @@
                             >
                                 Previous
                             </button>
-
+ 
                             <button
                                 id="nextButton"
                                 type="button"
@@ -303,7 +324,7 @@
                             >
                                 Next
                             </button>
-
+ 
                             <button
                                 id="profileButton"
                                 type="submit"
@@ -316,7 +337,7 @@
                         </div>
                     </div>
                 </section>
-
+ 
                 <!-- RESULTS -->
                 <section
                     id="results"
@@ -324,18 +345,21 @@
                     hidden
                 >
                     <div class="card-body p-4 p-md-5">
-
+ 
+                        <!-- Read by screen readers; chips show it visually -->
                         <p
                             id="answerSummary"
-                            class="small fst-italic mb-4"
+                            class="visually-hidden"
                         ></p>
-
+ 
+                        <div id="answerChips" class="answer-chips" aria-hidden="true"></div>
+ 
                         <h2 class="text-center fw-bold mb-4">
                             Your personality,<br>apparently
                         </h2>
-
+ 
                         <div class="row g-3">
-
+ 
                             <div class="col-12 col-sm-6">
                                 <div class="card h-100 border-0">
                                     <div class="card-body">
@@ -346,7 +370,7 @@
                                     </div>
                                 </div>
                             </div>
-
+ 
                             <div class="col-12 col-sm-6">
                                 <div class="card h-100 border-0">
                                     <div class="card-body">
@@ -357,7 +381,7 @@
                                     </div>
                                 </div>
                             </div>
-
+ 
                             <div class="col-12 col-sm-6">
                                 <div class="card h-100 border-0">
                                     <div class="card-body">
@@ -368,7 +392,7 @@
                                     </div>
                                 </div>
                             </div>
-
+ 
                             <div class="col-12 col-sm-6">
                                 <div class="card h-100 border-0">
                                     <div class="card-body">
@@ -379,7 +403,7 @@
                                     </div>
                                 </div>
                             </div>
-
+ 
                             <div class="col-12 col-sm-6">
                                 <div class="card h-100 border-0">
                                     <div class="card-body">
@@ -390,7 +414,7 @@
                                     </div>
                                 </div>
                             </div>
-
+ 
                             <div class="col-12 col-sm-6">
                                 <div class="card h-100 border-0">
                                     <div class="card-body">
@@ -402,23 +426,31 @@
                                 </div>
                             </div>
                         </div>
-
+ 
                         <p class="small text-center mt-4">
                             This is a playful quiz, not a real personality
                             assessment.
                         </p>
-
+ 
                         <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <button
+                                id="copyButton"
+                                type="button"
+                                class="btn btn-purple rounded-pill px-4"
+                            >
+                                Copy my result
+                            </button>
+ 
                             <button
                                 id="explainButton"
                                 type="button"
-                                class="btn btn-purple rounded-pill px-4"
+                                class="btn btn-outline-dark rounded-pill px-4"
                                 aria-expanded="false"
                                 aria-controls="explanation"
                             >
                                 How did we get this?
                             </button>
-
+ 
                             <button
                                 id="changeButton"
                                 type="button"
@@ -426,7 +458,7 @@
                             >
                                 Change an answer
                             </button>
-
+ 
                             <button
                                 id="restartButton"
                                 type="button"
@@ -435,7 +467,7 @@
                                 Start Again
                             </button>
                         </div>
-
+ 
                         <!-- EXPLANATION -->
                         <section
                             id="explanation"
@@ -445,16 +477,16 @@
                             <h3 class="h4 fw-bold text-center mb-4">
                                 Here is how we guessed
                             </h3>
-
+ 
                             <p id="showExplanation"></p>
                             <p id="colorExplanation"></p>
                             <p id="dessertExplanation"></p>
                             <p id="gameExplanation"></p>
                             <p id="drinkExplanation"></p>
                             <p id="sportExplanation"></p>
-
+ 
                             <hr>
-
+ 
                             <p class="mb-0">
                                 These connections were made up. The app
                                 randomly picked sentences from lists assigned
@@ -462,7 +494,7 @@
                                 you change the related answer or start again.
                             </p>
                         </section>
-
+ 
                         <!-- COMPARISON -->
                         <section
                             id="comparison"
@@ -474,32 +506,34 @@
                         </section>
                     </div>
                 </section>
-
+ 
                 <!-- ABOUT -->
                 <section id="about" class="text-center mt-5 pt-4 border-top">
                     <h2 class="h3 fw-bold mb-3">
                         How much did we really know?
                     </h2>
-
+ 
+                    <p class="about-verdict">Honestly? Not that much.</p>
+ 
                     <p>
                         This project explores how websites use small pieces
                         of information to make assumptions about people.
                         A result can feel personal even when the connections
                         are arbitrary.
                     </p>
-
+ 
                     <p class="small">
                         Your answers stay in this page's memory until you
                         refresh. Show searches are sent to TVmaze.
                     </p>
                 </section>
-
+ 
             </div>
         </main>
-
+ 
         <footer class="text-center small mt-5">
             <p>A project by Sophie Majernik for DIG 245.</p>
-
+ 
             <p>
                 Show information:
                 <a href="https://www.tvmaze.com/">TVmaze</a>,
@@ -509,9 +543,9 @@
                 </a>.
             </p>
         </footer>
-
+ 
     </div>
-
+ 
     <!-- Existing quiz logic -->
     <script src="assets/js/main.js"></script>
 </body>
