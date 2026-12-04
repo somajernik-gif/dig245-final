@@ -410,8 +410,24 @@ header .lead {
 .color-tile[data-color="Yellow"] { --tile-bg: #ffd93b; }
 .color-tile[data-color="Red"]    { --tile-bg: #ff4b2b; }
 
-/* A pale label keeps every color name readable. */
-.color-tile .tile-label {
+/* Photo tiles (dessert, drink, sport) */
+
+#quiz .photo-tile {
+    min-height: 120px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#quiz .photo-tile[aria-pressed="true"] {
+    background-color: var(--cream);
+    box-shadow: 0 2px 0 var(--ink), 0 0 0 4px var(--cream),
+        0 0 0 8px var(--ink);
+}
+
+/* A pale label keeps every name readable on top of a photo or color. */
+.color-tile .tile-label,
+.photo-tile .tile-label {
     padding: 0.25rem 0.7rem;
     border-radius: 999px;
     background-color: var(--cream);
