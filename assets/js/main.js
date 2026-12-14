@@ -86,7 +86,7 @@ const dessertDescriptions = {
         "You keep a secret stash and only share it with people you trust.",
         "You cannot walk past a candy aisle without a detour."
     ],
-    "Ice cream": [
+    "Ice Cream": [
         "You always leave room for a treat.",
         "You turn a quick ice cream stop into a whole outing."
     ],
@@ -179,7 +179,7 @@ const sportDescriptions = {
         "You are the first person cheering after a good play.",
         "You like knowing everyone has a part in the win."
     ],
-        "Track and field": [
+    "Track and field": [
         "You care more about beating your own best time than anyone else's.",
         "You keep showing up for practice even when nobody is watching."
     ],
