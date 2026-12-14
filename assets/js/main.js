@@ -9,8 +9,9 @@ let searchController = null;
 
 const questions = document.querySelectorAll("#quiz .question");
 
-// Sample reaction lines and personality descriptions below are fictional,
-// not psychological assessments.
+// [AI-Generated: ChatGPT]
+// Generated sample reactions and personality descriptions
+// for all six questions.
 const reactionLines = [
     "Respect.",
     "We see you.",
@@ -562,6 +563,9 @@ function addComparison(text) {
     getElement("comparisonText").append(paragraph);
 }
 
+// [AI-Assisted: ChatGPT]
+// Assisted with randomly selecting descriptions,
+// preserving unchanged results, and comparing profiles.
 // Generate the profile.
 getElement("quizForm").addEventListener("submit", function (event) {
     event.preventDefault();
