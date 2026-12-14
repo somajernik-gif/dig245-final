@@ -489,7 +489,10 @@ header .lead {
     color: #ffffff;
 }
 #results .row > div:nth-child(5) .card { background-color: var(--tomato); }
-#results .row > div:nth-child(6) .card { background-color: var(--cream); }
+#results .row > div:nth-child(6) .card {
+    background-color: var(--purple);
+    color: #ffffff;
+}
 
 #results h3 {
     font-family: Inter, Arial, Helvetica, sans-serif;
@@ -527,7 +530,32 @@ header .lead {
     font-size: 0.9rem;
     font-weight: 600;
 }
+/* Chip colors: one per answer */
+.answer-chip:nth-child(1) {   /* comfort show = pink */
+    background-color: var(--pink);
+}
 
+.answer-chip:nth-child(2) {   /* color = green */
+    background-color: #c8ff3d;
+}
+
+.answer-chip:nth-child(3) {   /* dessert = orange */
+    background-color: #ff8a1f;
+}
+
+.answer-chip:nth-child(4) {   /* board game = blue */
+    background-color: var(--blue);
+    color: #ffffff;           /* white text on blue */
+}
+
+.answer-chip:nth-child(5) {   /* drink = yellow */
+    background-color: var(--yellow);
+}
+
+.answer-chip:nth-child(6) {   /* sport = purple */
+    background-color: var(--purple);
+    color: #ffffff;           /* white text on purple */
+}
 #results .small.text-center {
     color: var(--cream);
     opacity: 0.85;

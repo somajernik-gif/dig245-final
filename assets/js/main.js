@@ -1,4 +1,4 @@
-// [AI-Asssisted: ChatGPT]
+// [AI-Assisted: Claude (Anthropic) and ChatGPT]
 // Quiz navigation, Bootstrap answer tiles, TVmaze search,
 // randomized profiles, and explanations.
 
@@ -9,7 +9,8 @@ let searchController = null;
 
 const questions = document.querySelectorAll("#quiz .question");
 
-// Short, funny reactions shown after each answer.
+// Sample reaction lines and personality descriptions below are fictional,
+// not psychological assessments.
 const reactionLines = [
     "Respect.",
     "We see you.",
@@ -18,7 +19,6 @@ const reactionLines = [
     "Bold.",
     "Honestly? Same."
 ];
-
 const showDescriptions = {
     Comedy: [
         "You make awkward situations funny.",
@@ -121,10 +121,6 @@ const gameDescriptions = {
         "You apologize while sending someone back to the start.",
         "You enjoy a little friendly chaos."
     ],
-    "The Game of Life": [
-        "You have your imaginary future planned before the first turn.",
-        "You get surprisingly invested in your fictional career."
-    ],
     Other: [
         "You are mostly at game night for the company.",
         "You are happy to learn the rules as you go."
@@ -151,10 +147,6 @@ const drinkDescriptions = {
     Lemonade: [
         "You are ready to sit outside whenever the weather allows.",
         "You try to make an ordinary afternoon feel like summer."
-    ],
-    Smoothie: [
-        "You like a morning that feels at least slightly organized.",
-        "You always think one more ingredient will make it better."
     ],
     Other: [
         "You have a specific favorite that deserves its own menu option.",
@@ -186,6 +178,10 @@ const sportDescriptions = {
     Volleyball: [
         "You are the first person cheering after a good play.",
         "You like knowing everyone has a part in the win."
+    ],
+        "Track and field": [
+        "You care more about beating your own best time than anyone else's.",
+        "You keep showing up for practice even when nobody is watching."
     ],
     Other: [
         "You are ready to explain why your sport deserves more attention.",
@@ -362,7 +358,7 @@ function createAnswerTiles(selectId) {
             getElement("quizMessage").textContent = "";
 
             // React to the answer. Next moves on.
-            showReaction(option.textContent);
+            showReaction(option.textContent.trim());
         });
 
         column.append(button);
@@ -708,7 +704,7 @@ getElement("quizForm").addEventListener("submit", function (event) {
             section.explanation +
             (sameAnswer
                 ? " We kept your previously selected sentence because this answer stayed the same."
-                : " The app randomly selected one sentence from that list.");
+                : " The site randomly selected one sentence from that list.");
 
         if (
             previousProfile &&
