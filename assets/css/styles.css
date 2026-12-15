@@ -3,7 +3,11 @@
    Direction: loud, one saturated color per question, huge type,
    chunky tap targets, and a shareable result.
 */
-
+/* [AI-Assisted: Claude (Anthropic)]
+   I created the visual design in Figma and chose the colors, typography,
+   and layout for the quiz. I referenced AI to help translate my design
+   into CSS and adjust spacing and sizing across screen sizes.
+*/
 :root {
     --ink: #14121f;
     --cream: #fff6ea;
