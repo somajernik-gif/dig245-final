@@ -481,14 +481,15 @@ header .lead {
     color: var(--ink);
 }
 
-#results .row > div:nth-child(1) .card { background-color: var(--pink); }
-#results .row > div:nth-child(2) .card { background-color: var(--yellow); }
-#results .row > div:nth-child(3) .card { background-color: var(--lime); }
-#results .row > div:nth-child(4) .card {
+/* Each card matches the color of its answer chip above. */
+#results .row > div:nth-child(1) .card { background-color: var(--pink); }   /* show = pink */
+#results .row > div:nth-child(2) .card { background-color: var(--lime); }   /* color = green */
+#results .row > div:nth-child(3) .card { background-color: #ff8a1f; }       /* dessert = orange */
+#results .row > div:nth-child(4) .card {                                    /* game = blue */
     background-color: var(--blue);
     color: #ffffff;
 }
-#results .row > div:nth-child(5) .card { background-color: var(--tomato); }
+#results .row > div:nth-child(5) .card { background-color: var(--yellow); } /* drink = yellow */
 #results .row > div:nth-child(6) .card {
     background-color: var(--purple);
     color: #ffffff;
